@@ -1,0 +1,5 @@
+olcum,deger,aciklama
+Z7_surum0_satir,2987944,versionAsOf=0
+Z7_surum1_satir,2988444,append +500 satir sonrasi
+Z7_atomik_kesme_delta_satir,2987944,OK
+Z7_atomik_kesme_parquet_satir,2987944,OK

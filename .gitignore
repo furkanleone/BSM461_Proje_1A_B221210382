@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+spark-warehouse/
+sunum_hazirlik/
+*.zip
+BSM461_Proje_*.pdf

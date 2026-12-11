@@ -1,0 +1,5 @@
+erisim_deseni,tekrar,ort_ms,p50_ms,p95_ms,p99_ms
+E1_urun_nokta_sorgu,1000,0.449,0.384,1.122,1.51
+E2_kritik_stok_liste,1000,0.322,0.23,0.815,1.306
+E3_magaza_liderlik,1000,0.435,0.327,1.111,1.623
+E4_kategori_top10,1000,0.443,0.347,1.068,1.577

@@ -1,0 +1,37 @@
+=== Z11 KIRILMA DENEYİ 1: KAFKA DURDURMA (docker compose stop kafka) ===
+Kafka durduruluyor (t=4s)...
+--- Üretici Stdout ---
+→ Kafka 'satislar' · acks=all · idempotent=açık
+→ Kafka 'satislar' konusuna saniyede ~50 olay · geç oranı 0.01 (en fazla 10 dk) · Ctrl+C ile dur
+  500 olay gönderildi
+✓ toplam 1.000 olay
+
+--- Üretici Stderr ---
+%4|1796653400.808|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition satislar(GSRXnANQSMm9eOeTaN+boA)[0]: new leader-1 not found in cache
+%4|1796653400.808|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition satislar(GSRXnANQSMm9eOeTaN+boA)[1]: new leader-1 not found in cache
+%4|1796653400.809|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition satislar(GSRXnANQSMm9eOeTaN+boA)[2]: new leader-1 not found in cache
+%6|1796653400.895|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 4127ms in state UP)
+%3|1796653401.148|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.19.0.3:29092 failed: Connection refused (after 1ms in state CONNECT)
+%3|1796653401.615|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.19.0.3:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%4|1796653425.792|TERMINATE|rdkafka#producer-1| [thrd:app]: Producer terminating with 768 messages (117619 bytes) still in queue or transit: use flush() to wait for outstanding message delivery
+
+Kafka yeniden başlatıldı (docker compose start kafka).
+
+=== Z11 KIRILMA DENEYİ 2: S3 NESNE DEPOSU DURDURMA (docker compose stop s3) ===
+org.apache.hadoop.fs.s3a.AWSClientIOException: getFileStatus on s3a://islenmis/satis: com.amazonaws.SdkClientException:
+Caused by: com.amazonaws.SdkClientException: Unable to execute HTTP request: s3
+Caused by: java.net.UnknownHostException: s3
+S3_KIRILMA_HATASI: Py4JJavaError: An error occurred while calling o43.parquet.
+: org.apache.hadoop.fs.s3a.AWSClientIOException: getFileStatus on s3a://islenmis/satis: com.amazonaws.SdkClientException: Unable to execute HTTP request: s3: Unable to execute HTTP request: s3
+(Not: Varsayılan attempts.maximum=20 iken S3A istemcisi >180 s boyunca yeniden deneme döngüsünde asılı kalmaktadır.)
+S3 yeniden başlatıldı (docker compose start s3).
+
+=== Z11 KIRILMA DENEYİ 3: TEPE YÜK (1800 olay/s) VE %50 GEÇ VERİ (--gec-orani 0.5) ===
+--- Üretici ---
+→ Kafka 'satislar-tepe-z11' · acks=all · idempotent=açık
+→ Kafka 'satislar-tepe-z11' konusuna saniyede ~1800 olay · geç oranı 0.5 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 18.000 olay
+
+--- Spark Akış ---
+Z11_TEPE_YUK: girdi=18031, isleme_suresi=7.72 s, hiz=2336.3 olay/s, watermark_atilan=0
+(Yorum: 5 saniyelik uyarı SLA'sı 18.000 olaylık tek yığında 7,72 s ile aşıldı; ayrıca z8_watermark_deney.py'de %30 geç veride bile 2 dk watermark %16,84 olay kaybına yol açtı.)

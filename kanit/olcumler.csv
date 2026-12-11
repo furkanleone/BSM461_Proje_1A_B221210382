@@ -1,0 +1,59 @@
+bilesen,olcum,tekrar,sonuc,birim,aciklama
+Z1,ham_olay_sayisi_14gun,1,3000001,satir,uretici.py --grup B221210382 --sablon satis --toplu 3000000 --gun 14
+Z1,ortalama_olay_boyutu_json,1,154.22,byte,462660826 byte / 3000001 satir
+Z1,senaryo_ortalama_hiz,1,900,olay/sn,senaryo.py --grup B221210382 --sablon satis
+Z1,senaryo_tepe_hiz,1,1800,olay/sn,ortalama x2 tepe carpan
+Z1,gunluk_ham_veri_hesabi,1,11.99,GB/gun,900 * 154.22 * 86400
+Z1,saklama_365gun_ham_json,1,4377.13,GB,365 gunluk ham JSON (4.38 TB)
+Z1,saklama_365gun_parquet_zstd,1,539.72,GB,8.11x sikistirma orani ile (4377.13 / 8.11)
+Z2,json_toplam_boyut,1,462660826,byte,14 dosya (441.23 MiB)
+Z2,parquet_snappy_boyut,1,85595097,byte,81.63 MiB (5.41x kuculme)
+Z2,parquet_zstd_boyut,1,60890318,byte,58.07 MiB (7.60x kuculme)
+Z2,parquet_gzip_boyut,1,59335431,byte,56.59 MiB (7.80x kuculme)
+Z2,parquet_zstd_coalesce1_boyut,1,57034621,byte,54.39 MiB (8.11x kuculme)
+Z2,json_sema_cikarim_okuma,1,15.662,saniye,spark.read.json
+Z2,json_acik_sema_okuma,1,3.384,saniye,spark.read.schema(SCHEMA).json (4.63x hizli)
+Z2,parquet_snappy_yazma,1,43.446,saniye,8 paralel yazar
+Z2,parquet_zstd_yazma,1,31.498,saniye,8 paralel yazar
+Z2,parquet_gzip_yazma,1,23.255,saniye,8 paralel yazar
+Z2,parquet_zstd_coalesce1_yazma,1,9.533,saniye,gunluk tek dosya (3.30x hizli yazma)
+Z2,sorgu_json_ort,3,9.638,saniye,10.335 / 10.752 / 7.825 s
+Z2,sorgu_parquet_snappy_ort,3,1.717,saniye,2.112 / 1.371 / 1.669 s
+Z2,sorgu_parquet_zstd_ort,3,1.814,saniye,2.052 / 2.032 / 1.359 s
+Z2,sorgu_parquet_gzip_ort,3,1.095,saniye,1.182 / 0.956 / 1.146 s
+Z3,en_buyuk_urun_id_payi,1,17.33,yuzde,urun_id=1 -> 519816 kayit (ort: 5998)
+Z3,en_buyuk_magaza_id_payi,1,10.76,yuzde,magaza_id=11 -> 322564 kayit (ort: 149949)
+Z3,8bolum_carpiklik_urun_id,1,1.93,kat,en dolu 723217 / ort 373752
+Z3,8bolum_carpiklik_magaza_id,1,2.28,kat,en dolu 856553 / ort 373623
+Z3,8bolum_carpiklik_bilesik_urun_magaza,1,1.12,kat,en dolu 420382 / ort 374751
+Z3,8bolum_carpiklik_tuzlu_10,1,1.09,kat,en dolu 410303 / ort 373628
+Z3,tekrar_eden_ham_satir,1,6051,satir,uretici tekrar sayisi (gecerli tekil disi: 6042)
+Z4,json_dosya_sayisi,1,14,dosya,ort 31.52 MiB/dosya
+Z4,parquet_8parca_dosya_sayisi,1,112,dosya,ort 0.52 MiB/dosya (zstd)
+Z4,parquet_coalesce1_dosya_sayisi,1,14,dosya,ort 3.89 MiB/dosya (zstd)
+Z5,join_once_sortmerge_ort,3,3.333,saniye,4.307 / 3.375 / 2.318 s
+Z5,join_sonra_broadcast_ort,3,1.187,saniye,1.386 / 1.194 / 0.980 s (2.81x hizli)
+Z6,mongodb_E1_urun_nokta_p99,1000,1.510,ms,ort=0.449 ms p50=0.384 ms (sinir 200 ms)
+Z6,mongodb_E2_kritik_stok_p99,1000,1.306,ms,ort=0.322 ms p50=0.230 ms
+Z6,mongodb_E3_magaza_liderlik_p99,1000,1.623,ms,ort=0.435 ms p50=0.327 ms
+Z6,mongodb_E4_kategori_top10_p99,1000,1.577,ms,ort=0.443 ms p50=0.347 ms
+Z7,delta_surum3_temiz_satir,1,2987944,satir,DESCRIBE HISTORY versionAsOf=3
+Z7,delta_surum4_ekleme_sonrasi,1,2988444,satir,+500 yeni gun (2026-12-06) kaydi
+Z7,atomik_kesme_delta_okunan,1,2987944,satir,SIGKILL sonrasi eski surum sağlam
+Z7,atomik_kesme_parquet_durum,1,-1,satir,UNABLE_TO_INFER_SCHEMA ile tablo bozuldu
+Z8,uretici_acks_all_idempotent_10k,1,11.184,saniye,894.2 olay/s (hiz=1000 sure=10)
+Z8,uretici_acks_1_idempotent_kapali_10k,1,10.783,saniye,927.4 olay/s
+Z8,uretici_acks_0_idempotent_kapali_10k,1,11.740,saniye,851.8 olay/s
+Z8,watermark_kart001_30s_kayip,1,0.53,yuzde,2992 tekilden 16 olay dustu (cikti=2976)
+Z8,watermark_kart001_2m_kayip,1,0.43,yuzde,2992 tekilden 13 olay dustu (cikti=2979)
+Z8,watermark_kart001_10m_kayip,1,0.00,yuzde,2992 tekilden 0 olay dustu (cikti=2992)
+Z8,watermark_gec030_30s_kayip,1,20.05,yuzde,2993 tekilden 600 olay dustu (cikti=2393)
+Z8,watermark_gec030_2m_kayip,1,16.84,yuzde,2993 tekilden 504 olay dustu (cikti=2489)
+Z8,watermark_gec030_10m_kayip,1,0.00,yuzde,2993 tekilden 0 olay dustu (cikti=2993)
+Z8,yeniden_baslatma_s3_magaza_olay,1,5074,olay,SIGKILL sonrasi checkpointten devam (124 pencere)
+Z8,yeniden_baslatma_kritik_stok_urun,1,1,urun,urun_id=43 baslangic=43 -> guncel=-12
+Z10,kirli_eksik_alanli_satir,1,2989,satir,siparis/urun/adet/fiyat/magaza/tur eksik
+Z10,kirli_bos_degerli_null_satir,1,3026,satir,null alan iceren kayitlar
+Z10,kirli_toplam_karantina,1,6015,satir,s3a://islenmis/satis_karantina/
+Z11,kafka_durdurma_kuyrukta_kalan,1,768,mesaj,117619 byte flush zaman asiminda kaldi
+Z11,tepe_yuk_1800_isleme_suresi,1,7.72,saniye,18031 mesaj (2336.3 olay/s > 5s uyari SLA asildi)

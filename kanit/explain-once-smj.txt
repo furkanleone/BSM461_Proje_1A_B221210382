@@ -1,0 +1,93 @@
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- HashAggregate (14)
+   +- Exchange (13)
+      +- HashAggregate (12)
+         +- Project (11)
+            +- SortMergeJoin Inner (10)
+               :- Sort (5)
+               :  +- Exchange (4)
+               :     +- Project (3)
+               :        +- Filter (2)
+               :           +- Scan parquet  (1)
+               +- Sort (9)
+                  +- Exchange (8)
+                     +- Filter (7)
+                        +- Scan csv  (6)
+
+
+(1) Scan parquet 
+Output [3]: [urun_id#1341, tur#1344, tarih#1345]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,tur:string>
+
+(2) Filter
+Input [3]: [urun_id#1341, tur#1344, tarih#1345]
+Condition : (tur#1344 IN (satis,iade) AND isnotnull(urun_id#1341))
+
+(3) Project
+Output [1]: [urun_id#1341]
+Input [3]: [urun_id#1341, tur#1344, tarih#1345]
+
+(4) Exchange
+Input [1]: [urun_id#1341]
+Arguments: hashpartitioning(urun_id#1341, 8), ENSURE_REQUIREMENTS, [plan_id=3358]
+
+(5) Sort
+Input [1]: [urun_id#1341]
+Arguments: [urun_id#1341 ASC NULLS FIRST], false, 0
+
+(6) Scan csv 
+Output [2]: [urun_id#1373, kategori#1374]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,kategori:string>
+
+(7) Filter
+Input [2]: [urun_id#1373, kategori#1374]
+Condition : isnotnull(urun_id#1373)
+
+(8) Exchange
+Input [2]: [urun_id#1373, kategori#1374]
+Arguments: hashpartitioning(urun_id#1373, 8), ENSURE_REQUIREMENTS, [plan_id=3359]
+
+(9) Sort
+Input [2]: [urun_id#1373, kategori#1374]
+Arguments: [urun_id#1373 ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [urun_id#1341]
+Right keys [1]: [urun_id#1373]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [1]: [kategori#1374]
+Input [3]: [urun_id#1341, urun_id#1373, kategori#1374]
+
+(12) HashAggregate
+Input [1]: [kategori#1374]
+Keys [1]: [kategori#1374]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#4358L]
+Results [2]: [kategori#1374, count#4359L]
+
+(13) Exchange
+Input [2]: [kategori#1374, count#4359L]
+Arguments: hashpartitioning(kategori#1374, 8), ENSURE_REQUIREMENTS, [plan_id=3366]
+
+(14) HashAggregate
+Input [2]: [kategori#1374, count#4359L]
+Keys [1]: [kategori#1374]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#4277L]
+Results [2]: [kategori#1374, count(1)#4277L AS count#4278L]
+
+(15) AdaptiveSparkPlan
+Output [2]: [kategori#1374, count#4278L]
+Arguments: isFinalPlan=false
+
+

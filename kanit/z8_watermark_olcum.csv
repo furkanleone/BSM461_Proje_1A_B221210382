@@ -1,0 +1,7 @@
+senaryo,konu,watermark,kafka_toplam,gecerli,tekil,cikti_toplam,kacan_olay,kayip_pct,state_dropped
+kart_0.01,satislar-wm-kart,30 seconds,3006,2998,2992,2976,16,0.535,16
+kart_0.01,satislar-wm-kart,2 minutes,3006,2998,2992,2979,13,0.434,13
+kart_0.01,satislar-wm-kart,10 minutes,3006,2998,2992,2992,0,0.0,0
+deney_0.30,satislar-wm-gec30,30 seconds,3008,3001,2993,2393,600,20.047,603
+deney_0.30,satislar-wm-gec30,2 minutes,3008,3001,2993,2489,504,16.839,507
+deney_0.30,satislar-wm-gec30,10 minutes,3008,3001,2993,2993,0,0.0,0

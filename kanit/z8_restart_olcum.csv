@@ -1,0 +1,6 @@
+metrik,deger
+kafka_toplam_mesaj,5611
+kafka_gecerli_tekil,5485
+s3_magaza_cikti_olay,4377
+s3_urun_cikti_olay,4376
+fark_tekil_eksi_s3,1108

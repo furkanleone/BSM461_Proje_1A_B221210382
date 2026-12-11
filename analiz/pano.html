@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>BSM 461 · Gerçek Zamanlı Satış ve Stok Panosu (Grup B221210382)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:#0f172a; color:#e2e8f0; font-family:'Segoe UI',system-ui,sans-serif; }
+  .hdr { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:14px; margin-bottom:20px; }
+  .hdr h1 { margin:0; font-size:20px; color:#f8fafc; }
+  .hdr .meta { font-size:12px; color:#94a3b8; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+  .kpi { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:14px 16px; }
+  .kpi .lbl { font-size:12px; color:#94a3b8; text-transform:uppercase; }
+  .kpi .val { font-size:26px; font-weight:700; margin-top:4px; color:#38bdf8; }
+  .kpi .sub { font-size:11px; color:#cbd5e1; margin-top:2px; }
+  .grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:16px; margin-bottom:16px; }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:16px; }
+  .card h2 { margin:0 0 12px 0; font-size:14px; color:#f1f5f9; border-left:3px solid #38bdf8; padding-left:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid #334155; }
+  th { color:#94a3b8; font-weight:600; }
+  .crit { color:#f87171; font-weight:700; }
+  .ok { color:#4ade80; font-weight:600; }
+  .badge { background:#7f1d1d; color:#fecaca; padding:2px 7px; border-radius:99px; font-size:11px; }
+  .bar-row { display:grid; grid-template-columns:95px 1fr 110px; align-items:center; gap:10px; margin-bottom:8px; font-size:12.5px; }
+  .bar-wrap { background:#0f172a; border-radius:6px; height:14px; overflow:hidden; }
+  .bar-fill { background:linear-gradient(90deg,#2563eb,#38bdf8); height:100%; }
+  .bar-val { text-align:right; color:#cbd5e1; }
+  .vbars { display:flex; align-items:flex-end; justify-content:space-between; height:130px; padding-top:14px; gap:6px; }
+  .vbar-col { flex:1; display:flex; flex-direction:column; align-items:center; }
+  .vbar { width:100%; max-width:34px; background:linear-gradient(180deg,#10b981,#047857); border-radius:4px 4px 0 0; }
+  .vbar-lbl { font-size:10px; color:#94a3b8; margin-top:4px; }
+  .vbar-num { font-size:10px; color:#e2e8f0; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div><h1>Gerçek Zamanlı Satış ve Stok Takip Panosu · Grup B221210382</h1>
+  <div class="meta">Kaynak: MongoDB (satis_db) · Besleyenler: Spark Structured Streaming (Kafka) + Spark Toplu Hat (Delta/S3)</div></div>
+  <div class="meta">Son Yenileme: 2026-12-07 17:26:31 (UTC+3) · Yenileme Aralığı: 5 sn</div>
+</div>
+<div class="kpis">
+  <div class="kpi"><div class="lbl">İzlenen Ürün</div><div class="val">500</div><div class="sub">Sağlıklı: 480 · Uyarı (20-39): 19</div></div>
+  <div class="kpi"><div class="lbl">Kritik Stok Alarmı (&lt;20)</div><div class="val" style="color:#f87171">1</div><div class="sub">En düşük: #43 (-12 adet)</div></div>
+  <div class="kpi"><div class="lbl">Akış Penceresi Sayısı</div><div class="val" style="color:#34d399">100</div><div class="sub">30 sn pencereler · 5 sn tetikleyici</div></div>
+  <div class="kpi"><div class="lbl">Servis Sorgusu p99</div><div class="val" style="color:#a78bfa">1.51 ms</div><div class="sub">Senaryo sınırı: ≤ 200 ms (MongoDB)</div></div>
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>Anlık Stok Durumu (En Düşük Stoklu 8 Ürün)</h2>
+    <table><thead><tr><th>Ürün</th><th>Kategori</th><th>Başlangıç</th><th>Güncel</th><th>Durum</th></tr></thead>
+    <tbody><tr><td><b>#43</b></td><td>ev</td><td>43</td><td class='crit'>-12</td><td><span class='badge'>KRİTİK (&lt;20)</span></td></tr><tr><td><b>#82</b></td><td>kırtasiye</td><td>42</td><td class=''>29</td><td><span class='badge' style='background:#78350f;color:#fde68a'>UYARI (20–39)</span></td></tr><tr><td><b>#160</b></td><td>ev</td><td>40</td><td class=''>30</td><td><span class='badge' style='background:#78350f;color:#fde68a'>UYARI (20–39)</span></td></tr><tr><td><b>#36</b></td><td>oyuncak</td><td>76</td><td class=''>30</td><td><span class='badge' style='background:#78350f;color:#fde68a'>UYARI (20–39)</span></td></tr><tr><td><b>#129</b></td><td>spor</td><td>49</td><td class=''>33</td><td><span class='badge' style='background:#78350f;color:#fde68a'>UYARI (20–39)</span></td></tr><tr><td><b>#28</b></td><td>ev</td><td>68</td><td class=''>33</td><td><span class='badge' style='background:#78350f;color:#fde68a'>UYARI (20–39)</span></td></tr><tr><td><b>#441</b></td><td>oyuncak</td><td>41</td><td class=''>33</td><td><span class='badge' style='background:#78350f;color:#fde68a'>UYARI (20–39)</span></td></tr><tr><td><b>#402</b></td><td>gıda</td><td>42</td><td class=''>33</td><td><span class='badge' style='background:#78350f;color:#fde68a'>UYARI (20–39)</span></td></tr></tbody></table>
+  </div>
+  <div class="card">
+    <h2>Canlı Akış — Mağaza Bazında Net Ciro (Son Pencereler)</h2>
+    <div class='bar-row'><span>Mağaza #11</span><div class='bar-wrap'><div class='bar-fill' style='width:100.0%'></div></div><span class='bar-val'>1,648,434 TL</span></div><div class='bar-row'><span>Mağaza #13</span><div class='bar-wrap'><div class='bar-fill' style='width:86.4%'></div></div><span class='bar-val'>1,423,714 TL</span></div><div class='bar-row'><span>Mağaza #8</span><div class='bar-wrap'><div class='bar-fill' style='width:85.3%'></div></div><span class='bar-val'>1,405,667 TL</span></div><div class='bar-row'><span>Mağaza #18</span><div class='bar-wrap'><div class='bar-fill' style='width:82.1%'></div></div><span class='bar-val'>1,353,409 TL</span></div><div class='bar-row'><span>Mağaza #6</span><div class='bar-wrap'><div class='bar-fill' style='width:70.4%'></div></div><span class='bar-val'>1,160,933 TL</span></div><div class='bar-row'><span>Mağaza #20</span><div class='bar-wrap'><div class='bar-fill' style='width:69.1%'></div></div><span class='bar-val'>1,138,798 TL</span></div><div class='bar-row'><span>Mağaza #10</span><div class='bar-wrap'><div class='bar-fill' style='width:41.5%'></div></div><span class='bar-val'>684,145 TL</span></div><div class='bar-row'><span>Mağaza #4</span><div class='bar-wrap'><div class='bar-fill' style='width:40.9%'></div></div><span class='bar-val'>674,131 TL</span></div>
+  </div>
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>Akış Hattı Pencereli Olay Hızı (30 sn Pencere)</h2>
+    <div class="vbars"><div class='vbar-col'><div class='vbar' style='height:8px' title='14:17:00: 97 olay'></div><div class='vbar-lbl'>14:17:00</div><div class='vbar-num'>97</div></div><div class='vbar-col'><div class='vbar' style='height:77px' title='14:17:30: 1286 olay'></div><div class='vbar-lbl'>14:17:30</div><div class='vbar-num'>1286</div></div><div class='vbar-col'><div class='vbar' style='height:90px' title='14:18:00: 1487 olay'></div><div class='vbar-lbl'>14:18:00</div><div class='vbar-num'>1487</div></div><div class='vbar-col'><div class='vbar' style='height:89px' title='14:18:30: 1481 olay'></div><div class='vbar-lbl'>14:18:30</div><div class='vbar-num'>1481</div></div><div class='vbar-col'><div class='vbar' style='height:38px' title='14:19:00: 643 olay'></div><div class='vbar-lbl'>14:19:00</div><div class='vbar-num'>643</div></div><div class='vbar-col'><div class='vbar' style='height:8px' title='14:19:30: 54 olay'></div><div class='vbar-lbl'>14:19:30</div><div class='vbar-num'>54</div></div></div>
+  </div>
+  <div class="card">
+    <h2>Servis Deposu (MongoDB) Erişim Deseni Gecikmesi (1000 Sorgu)</h2>
+    <table><thead><tr><th>Erişim Deseni</th><th>Ortalama</th><th>p99</th><th>SLA</th></tr></thead>
+    <tbody><tr><td>E1_urun_nokta_sorgu</td><td>0.449 ms</td><td><b>1.51 ms</b></td><td class='ok'>≤ 200 ms ✓</td></tr><tr><td>E2_kritik_stok_liste</td><td>0.322 ms</td><td><b>1.306 ms</b></td><td class='ok'>≤ 200 ms ✓</td></tr><tr><td>E3_magaza_liderlik</td><td>0.435 ms</td><td><b>1.623 ms</b></td><td class='ok'>≤ 200 ms ✓</td></tr><tr><td>E4_kategori_top10</td><td>0.443 ms</td><td><b>1.577 ms</b></td><td class='ok'>≤ 200 ms ✓</td></tr></tbody></table>
+  </div>
+</div>
+</body></html>
